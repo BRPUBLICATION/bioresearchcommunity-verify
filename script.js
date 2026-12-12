@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
             status: 'Verified',
             issuer: 'Bioresearch Community'
         },
-        
+
         'BRCPGD250AM01': {
             name: 'Dr. Udaykumar Nidoni',
             course: 'PG Diploma in AI, ML & Robotics in Agriculture',
@@ -188,10 +188,11 @@ document.addEventListener('DOMContentLoaded', () => {
             status: 'Verified',
             issuer: 'Bioresearch Community'
         },
-        'BRCDP2500AL20': {
-            name: 'SUGANDHA KUMARI',
-            course: 'Diploma in Artificial Intelligence (AI), Machine Learning (ML), and Robotics in Agriculture.',
-            date: '2025',
+
+        'BRC/PA/2025-2026/0001': {
+            name: 'Mohd Amanuddin',
+            course: 'PG Diploma in Precision Agriculture',
+            date: '2025-2026',
             status: 'Verified',
             issuer: 'Bioresearch Community'
         }
@@ -199,7 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const handleVerify = () => {
         const id = certInput.value.trim().toUpperCase();
-        
+
         if (!id) {
             alert('Please enter a Certificate ID');
             return;
@@ -208,17 +209,17 @@ document.addEventListener('DOMContentLoaded', () => {
         // Show loading state
         verifyBtn.disabled = true;
         verifyBtn.innerHTML = '<span>Verifying...</span>';
-        
+
         // Simulate network delay
         setTimeout(() => {
             const data = mockData[id];
-            
+
             if (data) {
                 showResult(data, id);
             } else {
                 showError();
             }
-            
+
             verifyBtn.disabled = false;
             verifyBtn.innerHTML = '<span>Verify Now</span> <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
         }, 1500);
@@ -227,9 +228,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const showResult = (data, id) => {
         resultContainer.innerHTML = `
             <div class="result-card">
-                <div class="status-badge">✓ ${data.status}</div>
-                <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.5rem;">Credential Details</h3>
-                <p style="color: var(--text-muted); margin-bottom: 2rem;">This credential has been verified successfully.</p>
+                <div class="status-badge">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:16px;height:16px;">
+                        <path d="M20 6L9 17l-5-5"/>
+                    </svg>
+                    Verified
+                </div>
+                <h3>Credential Details</h3>
+                <p class="verified-desc">This credential has been verified successfully by Bioresearch Community.</p>
                 
                 <div class="result-grid">
                     <div class="result-item">
@@ -250,9 +256,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                 </div>
                 
-                <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--card-border); font-size: 0.8rem; color: var(--text-muted);">
+                <div class="result-footer">
                     This certificate is a digital record verified by Bioresearch Community. 
-                    Any tampering with this record is strictly prohibited.
+                    Any tampering with this record is strictly prohibited and may result in legal action.
                 </div>
             </div>
         `;
@@ -263,12 +269,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const showError = () => {
         resultContainer.innerHTML = `
-            <div class="result-card" style="border-color: rgba(239, 68, 68, 0.3);">
-                <div class="status-badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: rgba(239, 68, 68, 0.2);">✕ Not Found</div>
-                <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 1rem;">No Record Found</h3>
-                <p style="color: var(--text-muted);">We couldn't find any certificate matching the ID you provided. Please double-check the ID and try again.</p>
-                <div style="margin-top: 1.5rem;">
-                    <button onclick="document.getElementById('cert-id').focus()" style="background: rgba(255,255,255,0.05); color: #fff; padding: 0.75rem 1.5rem; font-size: 0.9rem;">Try Another ID</button>
+            <div class="result-card" style="border-color: rgba(239, 68, 68, 0.2);">
+                <div class="status-badge" style="background: #fef2f2; color: #ef4444; border-color: #fee2e2;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:16px;height:16px;">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                    Not Found
+                </div>
+                <h3>No Record Found</h3>
+                <p class="verified-desc">We couldn't find any certificate matching the ID <strong>${certInput.value}</strong>. Please double-check the ID and try again.</p>
+                <div style="margin-top: 2rem;">
+                    <button onclick="document.getElementById('cert-id').focus()" style="background: rgba(0,0,0,0.03); color: var(--text-main); padding: 1rem 2rem; border-radius: 12px; border: 1px solid var(--card-border); font-size: 0.9rem;">Try Another ID</button>
                 </div>
             </div>
         `;
@@ -277,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     verifyBtn.addEventListener('click', handleVerify);
-    
+
     certInput.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') handleVerify();
     });
